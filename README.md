@@ -88,7 +88,9 @@ focus: { projectId: "cat", task: "고양이수첩 아이콘 시안", note: "방�
 - 필터: 전체 7 / 진행·대기 3(고양이수첩·살림루틴·아기 앨범) / 완료·운영 4
 - 최근 기록 6 → `이전 기록 4개 더 보기` → 10 → `접기` → 6, 전체 높이 1,312px
 
-## 배포 (아직 안 함)
+## 배포
 
-새 저장소(예: `pickle-board`)를 만들어 이 폴더 내용을 그대로 올리고 Pages 를 켜면 됩니다.
-(저장소 생성·Pages 설정은 수현님 GitHub 계정에서 직접 해야 합니다.)
+- **라이브**: https://sheun149.github.io/pickle-board/
+- 저장소: `sheun149/pickle-board` (public) · `main` 브랜치 / `(root)` → GitHub Pages(`Deploy from a branch`, HTTPS 적용)
+- 상태가 바뀌면 `data.js` 만 고쳐 `main` 에 커밋·푸시하면 1~2분 뒤 화면에 반영됩니다.
+- `fonts/` 는 `index.html` 이 실제로 불러오므로 함께 올려야 합니다(빼면 글꼴 404 → 시스템 글꼴로 대체).
