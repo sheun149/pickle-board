@@ -9,15 +9,15 @@
    next   : [설명, 시점]  예) ["매주 일요일 08:00 자동 갱신", "다음 갱신 12월 6일(일)"]
    ───────────────────────────────────────────────────────────── */
 window.PICKLE_BOARD = {
-  updatedAt: "2026-12-04T07:40:00+09:00",
-  updatedLabel: "12월 4일 금요일 · 오전 7:40 기준",
-  footerDate: "2026. 12. 4. 07:40",
+  updatedAt: "2026-12-04T08:52:00+09:00",
+  updatedLabel: "12월 4일 금요일 · 오전 8:52 기준",
+  footerDate: "2026. 12. 4. 08:52",
 
   /* 작업실 카드 — 지금 피클이 붙잡고 있는 일 (프로젝트에 안 묶여도 됨) */
   focus: {
     label: "오늘 작업",
-    task: "데일리 플래너 · 푸시 서버 연결 완료!",
-    note: "Supabase(oagkbgwttywmkyiilxnw)에 예약 표·Edge Function·1분 cron까지 다 올라갔고, 서버 호출 200과 예약 저장까지 확인했어요. 이제 아이폰 홈 화면 앱에서 알림 설정 → '아이폰 푸시 알림 연결' 한 번만 누르면 끝. anon key도 앱에 넣어 둬서 따로 입력할 값은 없습니다"
+    task: "데일리 플래너 v5 배포 완료 — 간격 축소 · 매일 고정 칸",
+    note: "확정한 시안 그대로 라이브에 올렸어요. 행 간격을 compact-rows 값으로 줄이고, 메모 위에 '매일 고정' 라벤더 칸(북마크 라인 아이콘)을 넣었습니다. 누르면 편집 시트가 열려 저장·삭제되고, 날짜를 바꿔도 문장은 그대로 남아요(pv3_pin · JSON 백업에도 포함). 메모 라벨 아이콘도 같은 라인 SVG로 통일했고 캐시는 daily-planner-v5입니다. 390px 화면에서 오버플로·콘솔 에러 0 확인"
   },
 
   /* 앱 바로 열기 순서 = 이 배열 순서 / 프로젝트 카드는 상태순으로 자동 정렬 */
@@ -29,7 +29,7 @@ window.PICKLE_BOARD = {
       url: "https://sheun149.github.io/daily-planner/",
       tint: "#EEEBFC",
       ink: "#6B5FB0",
-      tag: "원본 디자인 · 주간·월간 · 형광펜·선택이동·메모 · Web Push 서버 연결",
+      tag: "원본 디자인 · 주간·월간 · 형광펜·선택이동·메모 · 매일 고정 · Web Push 서버 연결",
       status: "waiting",
       done: [
         "네오시티 원본 플래너를 GitHub 사이트로 새로 제작",
@@ -49,7 +49,11 @@ window.PICKLE_BOARD = {
         "예약 저장/취소 RPC 3종(planner_upsert_job·delete_job·delete_jobs_by_endpoint) — 구독 정보는 anon에게 비공개",
         "Edge Function push-dispatch 배포(verify_jwt=false) · VAPID 시크릿 3개 등록",
         "pg_cron + pg_net 1분 cron 등록 · 호출 200 · 예약 집기(due) 확인",
-        "anon key를 push-config.js에 넣어 앱이 자동 연결 · 캐시 v4 배포"
+        "anon key를 push-config.js에 넣어 앱이 자동 연결 · 캐시 v4 배포",
+        "v5 — 확정 간격 반영(compact-rows): 행 30px·행간 1px·섹션 8/4·헤더 10/4",
+        "v5 — 매일 고정 칸(라벤더 박스 + 북마크 라인 아이콘) · 날짜가 바뀌어도 유지(pv3_pin) · 편집 시트 저장/삭제",
+        "v5 — 메모 라벨 아이콘 1안 라인 SVG 통일 · JSON 백업에 pin 포함(옛 백업은 유지)",
+        "캐시 daily-planner-v5 · 라이브 HTTP 200·파일 해시 일치 확인"
       ],
       todo: [
         "아이폰 홈 화면 앱 → 🔔 알림 설정 → '아이폰 푸시 알림 연결' 한 번 누르기",
@@ -218,6 +222,7 @@ window.PICKLE_BOARD = {
 
   /* 앱 제작·배포 기록만 (생활·조사 건 없음) */
   history: [
+    { date: "2026-12-04", title: "데일리 플래너 v5 — 확정 간격 축소(compact-rows) · 매일 고정 칸(라벤더 박스·북마크 라인 아이콘·pv3_pin) · 메모 라인 아이콘 통일 · 백업 pin 포함 · 캐시 v5 배포", source: "데일리 플래너" },
     { date: "2026-12-04", title: "데일리 플래너 — Supabase 푸시 서버 연결 완료 (예약 표·RPC·Edge Function·1분 cron·anon key 자동 설정 · 캐시 v4)", source: "데일리 플래너" },
     { date: "2026-12-03", title: "데일리 플래너 — 원본 디자인(순백·라벤더/스카이) 전면 적용 · 라인 SVG 벨/돋보기 · 기능 전부 유지 배포", source: "데일리 플래너" },
     { date: "2026-12-03", title: "데일리 플래너 — 오늘 점프·날짜별 점·모바일 정돈 · Web Push 프론트 · GitHub Pages 배포", source: "데일리 플래너" },
