@@ -9,15 +9,15 @@
    next   : [설명, 시점]  예) ["매주 일요일 08:00 자동 갱신", "다음 갱신 12월 6일(일)"]
    ───────────────────────────────────────────────────────────── */
 window.PICKLE_BOARD = {
-  updatedAt: "2026-12-03T22:42:00+09:00",
-  updatedLabel: "12월 3일 목요일 · 오후 10:42 기준",
-  footerDate: "2026. 12. 3. 22:42",
+  updatedAt: "2026-12-04T07:40:00+09:00",
+  updatedLabel: "12월 4일 금요일 · 오전 7:40 기준",
+  footerDate: "2026. 12. 4. 07:40",
 
   /* 작업실 카드 — 지금 피클이 붙잡고 있는 일 (프로젝트에 안 묶여도 됨) */
   focus: {
     label: "오늘 작업",
-    task: "데일리 플래너 · 원본 디자인 배포 완료!",
-    note: "보내 주신 원래 플래너 디자인 그대로 — 순백 배경 · 라벤더/스카이 포인트 · 요일바 #F7F6FD · 테두리 없는 텍스트 행 · 섹션 배지(중요한 일 연보라 / 할 일 하늘) · 메모 카드 #F4F2FD. 헤더는 2026.12 · 오늘 알약 · 깔끔한 라인 SVG 벨·돋보기·⋮ 아이콘. 기능은 하나도 빼지 않고 그대로, 캐시는 v3로 올려 라이브에 반영했어요"
+    task: "데일리 플래너 · 푸시 서버 연결 완료!",
+    note: "Supabase(oagkbgwttywmkyiilxnw)에 예약 표·Edge Function·1분 cron까지 다 올라갔고, 서버 호출 200과 예약 저장까지 확인했어요. 이제 아이폰 홈 화면 앱에서 알림 설정 → '아이폰 푸시 알림 연결' 한 번만 누르면 끝. anon key도 앱에 넣어 둬서 따로 입력할 값은 없습니다"
   },
 
   /* 앱 바로 열기 순서 = 이 배열 순서 / 프로젝트 카드는 상태순으로 자동 정렬 */
@@ -29,8 +29,8 @@ window.PICKLE_BOARD = {
       url: "https://sheun149.github.io/daily-planner/",
       tint: "#EEEBFC",
       ink: "#6B5FB0",
-      tag: "원본 디자인 · 주간·월간 · 형광펜·선택이동·메모·Web Push",
-      status: "running",
+      tag: "원본 디자인 · 주간·월간 · 형광펜·선택이동·메모 · Web Push 서버 연결",
+      status: "waiting",
       done: [
         "네오시티 원본 플래너를 GitHub 사이트로 새로 제작",
         "오늘 점프 버튼(다른 날일 때만 선명)",
@@ -44,12 +44,16 @@ window.PICKLE_BOARD = {
         "planner_push_jobs 저장 로직(구독·예약 시각·제목)",
         "원본 플래너 디자인(순백·라벤더/스카이) 전면 적용 · 라인 SVG 아이콘",
         "캐시 daily-planner-v3 · 라이브 해시 일치 확인",
-        "GitHub Pages 배포"
+        "GitHub Pages 배포",
+        "Supabase planner_push_jobs 테이블 · 인덱스 · RLS 적용",
+        "예약 저장/취소 RPC 3종(planner_upsert_job·delete_job·delete_jobs_by_endpoint) — 구독 정보는 anon에게 비공개",
+        "Edge Function push-dispatch 배포(verify_jwt=false) · VAPID 시크릿 3개 등록",
+        "pg_cron + pg_net 1분 cron 등록 · 호출 200 · 예약 집기(due) 확인",
+        "anon key를 push-config.js에 넣어 앱이 자동 연결 · 캐시 v4 배포"
       ],
       todo: [
-        "Supabase planner_push_jobs 테이블 생성",
-        "Edge Function(push-dispatch) 배포 · 1분 cron",
-        "아이폰 홈 화면 추가 후 푸시 연결 테스트"
+        "아이폰 홈 화면 앱 → 🔔 알림 설정 → '아이폰 푸시 알림 연결' 한 번 누르기",
+        "알림 시간을 넣은 할 일로 실제 도착 확인"
       ]
     },
     {
@@ -214,6 +218,7 @@ window.PICKLE_BOARD = {
 
   /* 앱 제작·배포 기록만 (생활·조사 건 없음) */
   history: [
+    { date: "2026-12-04", title: "데일리 플래너 — Supabase 푸시 서버 연결 완료 (예약 표·RPC·Edge Function·1분 cron·anon key 자동 설정 · 캐시 v4)", source: "데일리 플래너" },
     { date: "2026-12-03", title: "데일리 플래너 — 원본 디자인(순백·라벤더/스카이) 전면 적용 · 라인 SVG 벨/돋보기 · 기능 전부 유지 배포", source: "데일리 플래너" },
     { date: "2026-12-03", title: "데일리 플래너 — 오늘 점프·날짜별 점·모바일 정돈 · Web Push 프론트 · GitHub Pages 배포", source: "데일리 플래너" },
     { date: "2026-12-03", title: "살림루틴 v9 — 담당자 '아내' · 5탭 모두 선택해서 묶기·탭 간 연동 · 이번 주 주간/월간 구분 배지 배포", source: "살림루틴" },
