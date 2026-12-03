@@ -9,9 +9,9 @@
    next   : [설명, 시점]  예) ["매주 일요일 08:00 자동 갱신", "다음 갱신 12월 6일(일)"]
    ───────────────────────────────────────────────────────────── */
 window.PICKLE_BOARD = {
-  updatedAt: "2026-12-03T18:00:00+09:00",
-  updatedLabel: "12월 3일 목요일 · 오후 6:00 기준",
-  footerDate: "2026. 12. 3. 18:00",
+  updatedAt: "2026-12-03T22:20:00+09:00",
+  updatedLabel: "12월 3일 목요일 · 오후 10:20 기준",
+  footerDate: "2026. 12. 3. 22:20",
 
   /* 작업실 카드 — 지금 피클이 붙잡고 있는 일 (프로젝트에 안 묶여도 됨) */
   focus: {
@@ -22,6 +22,34 @@ window.PICKLE_BOARD = {
 
   /* 앱 바로 열기 순서 = 이 배열 순서 / 프로젝트 카드는 상태순으로 자동 정렬 */
   projects: [
+    {
+      id: "planner",
+      name: "데일리 플래너",
+      icon: "routine",
+      url: "https://sheun149.github.io/daily-planner/",
+      tint: "#EEEBFC",
+      ink: "#6B5FB0",
+      tag: "주간·월간 플래너 · 형광펜·선택이동·메모·Web Push",
+      status: "running",
+      done: [
+        "네오시티 원본 플래너를 GitHub 사이트로 새로 제작",
+        "오늘 점프 버튼(다른 날일 때만 선명)",
+        "주간 스트립 날짜별 점(미완료 라벤더 · 모두 완료 민트)",
+        "날짜 헤더·툴바 분리로 390px 여백 정돈",
+        "주간/월간 달력 · 할 일 추가·수정·완료·중요·반복·알림",
+        "형광펜 5색 · 구분선 · 선택이동 · 드래그 순서 · 밀어서 내일로",
+        "일일 메모 · 검색 · JSON 백업(기존 pv3 데이터와 호환)",
+        "PWA(manifest·sw) · 파스텔 블루 체크 아이콘 · safe-area",
+        "Web Push 프론트: sw push/notificationclick · 아이폰 안내 · VAPID 공개키",
+        "planner_push_jobs 저장 로직(구독·예약 시각·제목)",
+        "GitHub Pages 배포"
+      ],
+      todo: [
+        "Supabase planner_push_jobs 테이블 생성",
+        "Edge Function(push-dispatch) 배포 · 1분 cron",
+        "아이폰 홈 화면 추가 후 푸시 연결 테스트"
+      ]
+    },
     {
       id: "salim",
       name: "살림루틴",
@@ -184,6 +212,7 @@ window.PICKLE_BOARD = {
 
   /* 앱 제작·배포 기록만 (생활·조사 건 없음) */
   history: [
+    { date: "2026-12-03", title: "데일리 플래너 — 오늘 점프·날짜별 점·모바일 정돈 · Web Push 프론트 · GitHub Pages 배포", source: "데일리 플래너" },
     { date: "2026-12-03", title: "살림루틴 v9 — 담당자 '아내' · 5탭 모두 선택해서 묶기·탭 간 연동 · 이번 주 주간/월간 구분 배지 배포", source: "살림루틴" },
     { date: "2026-12-03", title: "살림루틴 v8 — 흰 카드 그룹화 · 묶음 요일 동시 이동 · 이번 주 ⋮⋮ 드래그 순서 · 주간·월간 자동 그룹화 · 탭 여백 축소 배포", source: "살림루틴" },
     { date: "2026-12-03", title: "살림루틴 v7 — 새 3C 아이콘 · 5탭 · 월~일 이번 주(요일별 접기·오늘만 펼침·주차 이동) · 담당자/요일 · B2 그룹화 배포", source: "살림루틴" },
