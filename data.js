@@ -9,9 +9,9 @@
    next   : [설명, 시점]  예) ["매주 일요일 08:00 자동 갱신", "다음 갱신 12월 6일(일)"]
    ───────────────────────────────────────────────────────────── */
 window.PICKLE_BOARD = {
-  updatedAt: "2026-12-20T14:14:00+09:00",
-  updatedLabel: "12월 20일 일요일 · 오후 2:14 기준",
-  footerDate: "2026. 12. 20. 14:14",
+  updatedAt: "2026-12-21T12:05:00+09:00",
+  updatedLabel: "12월 21일 월요일 · 오후 12:05 기준",
+  footerDate: "2026. 12. 21. 12:05",
 
   /* 작업실 카드 — 지금 피클이 붙잡고 있는 일 (프로젝트에 안 묶여도 됨) */
   focus: {
@@ -605,11 +605,30 @@ tag: "완료·회독·공부 기록(2안 + 1안 커리큘럼 회독 배지) — 
       ],
       todo: [],
       next: ["매주 일요일 08:00 자동 갱신 중", "다음 갱신 12월 6일(일)"]
+    },
+    {
+      id: "vlog",
+      name: "브이로그 카메라",
+      icon: "vlog",
+      url: "https://sheun149.github.io/vlog-cam/",
+      tint: "#FFF1D8",
+      ink: "#A9760F",
+      tag: "원하는 초만큼 짧게 찍고 골라서 이어 붙이는 필름 뷰파인더형 브이로그 카메라 PWA — 자막·타임스탬프·필터·뷰티·분할 레이아웃·내장 연주곡 10곡",
+      status: "done",
+      done: [
+        "1안 PNG 아이콘 반영 — 옛 icon.svg 제거(manifest 아이콘 목록·index.html rel=icon·sw.js CORE·build.py) · favicon.png 추가 · 서비스 워커 캐시 vlogcam-2026-12-21-v3",
+        "GitHub 저장소 sheun149/vlog-cam에 main 브랜치 푸시 (커밋 4f31abc)",
+        "GitHub Pages 켜기 — main / (root) · https://sheun149.github.io/vlog-cam/ 라이브",
+        "라이브 검증 390×844 — 콘솔·페이지 에러 0 · 앱 UI 정상 렌더 · icon-192.png(192×192)·apple-touch-icon.png(180×180)·favicon.png(64×64)·manifest.json·sw.js 200 · icon.svg 404 · 스크린샷 downloads/vlog-cam-live.png",
+        "기능 — 0.5~30초 클립 자동 정지 촬영 · 프로젝트 보관함(IndexedDB) · 필름 스트립 편집 · 타임스탬프 10형식 · 자막·필터 4종·뷰티 3종·1/2/3/4분할 레이아웃 · 내장 연주곡 10곡·BGM 믹서 · MP4/WebM 내보내기 · PWA 오프라인"
+      ],
+      todo: []
     }
   ],
 
   /* 앱 제작·배포 기록만 (생활·조사 건 없음) */
   history: [
+    { date: "2026-12-21", title: "브이로그 카메라 GitHub Pages 배포 — 1안 PNG 아이콘으로 정리(옛 icon.svg 제거 · favicon.png 추가 · 서비스 워커 캐시 vlogcam-2026-12-21-v3) · sheun149/vlog-cam main 푸시 · GitHub Pages main/(root) 켜기 · https://sheun149.github.io/vlog-cam/ 라이브 검증 390×844(콘솔·페이지 에러 0·icon-192.png·apple-touch-icon.png 200·icon.svg 404) · 스크린샷 `downloads/vlog-cam-live.png` · 커밋 4f31abc", source: "브이로그 카메라" },
     { date: "2026-12-20", title: "데일리 플래너 v13 — 음성 인식 1안(입력창 안 마이크 버튼): 추가 카드 입력칸 오른쪽 원형 마이크 → 빨간 펄스·파형 14칸·'듣는 중…'·경과 시간, 다시 누르거나 말이 끝나면 자동 종료 · 인식 후 입력칸엔 날짜·시간·중요를 덜어 낸 제목, 아래 '들은 말' 원문 + 정리 칩(`내일 12/21 (월)`·`오후 3:00`·`중요`) · 파싱 중요·알림은 기존 ☆ 중요·🔔 알림 토글 연동(끄면 칩 흐려짐·켜면 복원, 알림 패널 날짜·시간 채움) · 한국어 자연어 파서(오늘/내일/모레/글피·이번주/다음주 요일·M월 D일·M/D·D일·N일 뒤 / N시 반·N시 M분·NN:NN·한글 수사 / 중요·중요한·별표·꼭, '3시간' 오인식 방지, 남는 제목 없으면 원문 유지) · 날짜가 있으면 그 날짜에 추가 후 그 날짜로 이동·토스트 요약 · 미지원 안내 토스트·iOS 새 인스턴스·워치독 · `?v=13`·캐시 daily-planner-v13 · 로컬 318항목(390/360)·라이브 92항목 PASS·넘침 0·콘솔 에러 0 · 스크린샷 `downloads/planner-v13-live-idle.png`·`planner-v13-live-voice.png` · 커밋 139830d", source: "데일리 플래너" },
     { date: "2026-12-19", title: "데일리 플래너 v12 — 할 일 오른쪽 복사 버튼 옆 별표(중요) 버튼: 빈 별 탭 → 중요한 일 섹션으로 이동(라벤더 채운 별 · `중요한 일로 옮겼어요`), 채운 별 다시 탭 → 해제되어 일반 할 일로 복귀(`중요한 일에서 뺐어요`) · 기존 `important` 데이터·수정 시트/추가 폼 중요 칩·백업과 그대로 호환 · 별표·복사 26×24 나란히(2px)·선택이동 모드에서는 숨김 · 복사하기·수정 시트 날짜 달력·헤더 여백·구분선 스와이프·드래그 회귀 유지 · 긴 제목 줄바꿈·넘침 0 · `?v=12`·캐시 daily-planner-v12 · 로컬 164항목(390/360)·라이브 68항목 PASS·콘솔 에러 0 · 스크린샷 `downloads/planner-live-star.png`·`planner-live-star-360.png` · 커밋 59c8e17", source: "데일리 플래너" },
     { date: "2026-12-19", title: "데일리 플래너 v11 — 할 일 수정 시트 헤더 여백: 날짜 버튼(`12월 19일 (토)`)과 `할 일 수정` 글씨 사이 10px(기존 -2px 대비 +12px). 수정 시트 헤더에만 붙는 `detail-head` 스코프 — 날짜 버튼 margin-bottom 0 · 부제 margin-top 10px · 미니 달력 열림에서도 버튼↔부제 10px·부제↔달력 12px 균형·시트 안 · 다른 시트 헤더 여백 2px 그대로 · `?v=11`·캐시 daily-planner-v11 · 로컬 158항목(390/360)·v8 감사 26/26 회귀·라이브 60항목 PASS·넘침·겹침 0·콘솔 에러 0 · 스크린샷 `downloads/planner-live-edit.png`·`planner-live-edit-cal.png` · 커밋 f3642c3", source: "데일리 플래너" },
