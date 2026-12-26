@@ -643,19 +643,25 @@ tag: "완료·회독·공부 기록(2안 + 1안 커리큘럼 회독 배지) — 
     },
     {
       id: "vlog",
-      name: "브이로그 카메라",
+      name: "브이로그 스튜디오",
       icon: "vlog",
       url: "https://sheun149.github.io/vlog-cam/",
       tint: "#FFF1D8",
       ink: "#A9760F",
-      tag: "원하는 초만큼 짧게 찍고 골라서 이어 붙이는 필름 뷰파인더형 브이로그 카메라 PWA — 자막·타임스탬프·필터·뷰티·분할 레이아웃·내장 연주곡 10곡",
+      tag: "v6 — iOS 홈 화면 앱 사진 추가 무반응 근본 수정: 버튼 전체를 덮는 <label>+직접 탭하는 input(pointer-events:auto) · change+input 수신·중복 가드 · 피커 복귀 1.2초 안전망 · FileReader 폴백 · 프로젝트 시트 ‘· v6’ · SW vlogcam-2026-12-26-v6 / 프로 편집기 — 영상·사진 구간 자르기·이어 붙이기·자막·날짜 스탬프·필터·내장 연주곡 10곡·실제 MP4/WebM 내보내기",
       status: "done",
       done: [
         "1안 PNG 아이콘 반영 — 옛 icon.svg 제거(manifest 아이콘 목록·index.html rel=icon·sw.js CORE·build.py) · favicon.png 추가 · 서비스 워커 캐시 vlogcam-2026-12-21-v3",
         "GitHub 저장소 sheun149/vlog-cam에 main 브랜치 푸시 (커밋 4f31abc)",
         "GitHub Pages 켜기 — main / (root) · https://sheun149.github.io/vlog-cam/ 라이브",
         "라이브 검증 390×844 — 콘솔·페이지 에러 0 · 앱 UI 정상 렌더 · icon-192.png(192×192)·apple-touch-icon.png(180×180)·favicon.png(64×64)·manifest.json·sw.js 200 · icon.svg 404 · 스크린샷 downloads/vlog-cam-live.png",
-        "기능 — 0.5~30초 클립 자동 정지 촬영 · 프로젝트 보관함(IndexedDB) · 필름 스트립 편집 · 타임스탬프 10형식 · 자막·필터 4종·뷰티 3종·1/2/3/4분할 레이아웃 · 내장 연주곡 10곡·BGM 믹서 · MP4/WebM 내보내기 · PWA 오프라인"
+        "기능 — 0.5~30초 클립 자동 정지 촬영 · 프로젝트 보관함(IndexedDB) · 필름 스트립 편집 · 타임스탬프 10형식 · 자막·필터 4종·뷰티 3종·1/2/3/4분할 레이아웃 · 내장 연주곡 10곡·BGM 믹서 · MP4/WebM 내보내기 · PWA 오프라인",
+        "v3 리뉴얼 — 프로 편집기(첫 화면이 편집기·촬영 기능 없음): 고정 중앙 Playhead 멀티트랙 타임라인 · 선택 기반 도크·슬라이드 시트 · 영상 구간 자르기(실제 프레임 필름스트립) · 사진 노출 시간·미세 줌 · 회전·화면 맞춤 · 자막·날짜 스탬프·필터·크로스페이드 · Web Audio 연주곡 10곡 · Canvas+MediaRecorder 실제 내보내기(MP4 우선/WebM) · 샘플 5컷 · IndexedDB shardee-vlog-db (커밋 1f8ba57 · SW v4)",
+        "v5 — 아이폰에서 ‘완료’를 눌러도 반응 없던 사진 추가 버그 수정: input.value는 바이트를 새 Blob 복사본으로 읽은 뒤에만 비움 · 이미지 1회 디코드·타임아웃 · 보관함 저장 재시도 · 실패 사유 토스트 (커밋 0281288 · SW v5)",
+        "v6 — iOS 홈 화면 앱(PWA standalone) 사진 추가 무반응 근본 수정: 빈 화면 ‘내 영상·사진 추가’(#btnEmptyAdd)와 추가 시트 버튼을 <label class=\"btn-primary file-btn\">+버튼 100% 덮는 <input type=\"file\" class=\"file-native\"> 로 교체(pointer-events:auto·opacity 0·font-size 16px·tabindex/aria-hidden 제거·JS .click() 우회 제거) — 버튼 모양은 기존 .btn-primary 그대로",
+        "v6 — change·input 이벤트 둘 다 수신(짧은 중복 가드) → 즉시 ‘가져오는 중…’ 토스트(0개면 ‘선택된 사진·영상이 없어요’), 복사 완료 뒤에만 해당 input.value 비움(큰 영상 keepInput은 유지) · 피커 복귀(visibilitychange visible/focus) 1.2초 안전망 — change/input이 누락되고 새 파일이 있으면 자동 addFiles, 취소는 조용히 종료",
+        "v6 — materializeMedia file.arrayBuffer() 실패·타임아웃 시 FileReader.readAsArrayBuffer 1회 폴백 · 프로젝트 보관함 시트 .simnote 끝 ‘· v6’ · registerSW가 load 직후·visibilitychange(visible)마다 reg.update()(강제 새로고침 없음) · SW 캐시 vlogcam-2026-12-26-v6",
+        "v6 검증 — 로컬 Playwright 101/101 PASS(390×844·360×800·1280×800: 사진 1·2장, MP4, HEIC/JPG 안내, FileReader 폴백, focus 복귀 안전망, ‘· v6’ 표시, 넘침 0, 콘솔·페이지 에러 0) · 라이브 15/15 PASS · SW 캐시 v6 활성화 · index.html·sw.js SHA256 로컬=라이브 일치 · 스크린샷 downloads/vlog-v6-added-390.png·vlog-v6-project-390.png (커밋 447d15b)"
       ],
       todo: []
     }
@@ -663,6 +669,7 @@ tag: "완료·회독·공부 기록(2안 + 1안 커리큘럼 회독 배지) — 
 
   /* 앱 제작·배포 기록만 (생활·조사 건 없음) */
   history: [
+    { date: "2026-12-26", title: "브이로그 스튜디오 v6 — iOS 홈 화면 앱(PWA standalone) 사진 추가 무반응 근본 수정: ① 빈 화면 ‘내 영상·사진 추가’(#btnEmptyAdd)·추가 시트 버튼을 <label class=\"btn-primary file-btn\">+버튼 100% 덮는 <input type=\"file\" class=\"file-native\" accept=\"image/*,video/*\" multiple>로(pointer-events:auto·tabindex/aria-hidden 제거·JS .click() 우회 제거, 버튼 모양 유지) ② change·input 둘 다 수신·중복 가드 → 즉시 ‘가져오는 중…’ 토스트 ③ 복사 완료 뒤에만 input.value 비움(keepInput 유지) ④ 피커 복귀(visibilitychange/focus) 1.2초 안전망 — change 누락 시 input.files 자동 처리, 취소는 조용히 ⑤ materializeMedia FileReader 1회 폴백 ⑥ 프로젝트 시트 .simnote ‘· v6’ · reg.update() · SW vlogcam-2026-12-26-v6 · 로컬 101/101·라이브 15/15 PASS · SHA256 일치 · 스크린샷 downloads/vlog-v6-added-390.png·vlog-v6-project-390.png · 커밋 447d15b", source: "브이로그 스튜디오" },
     { date: "2026-12-26", title: "바디체크 v41 — ① 패턴 찾기 3안: 없어짐(기록 있는 날 기준 3일↑ 연속 기록 뒤 3일↑ 연속 없음 · 빈 날 건너뜀 · 재발 제외 · 기저율 75%↑ 매일 증상도 · 직전 시작 요인 최대 2개) ② 약해짐(강도 입력일만 약함1·보통2·심함3 · 최근 2~4일 vs 앞선 5일 · 0.75 이상 하락 · 심/중 → 약함) ③ 줄어듦(역상관 25%p↑ · 1.4배 · 같은 날/전날 · 25% vs 88%) ④ 배지·색 통일(민트·소프트 틸·늘어남·수면·생리·혈압) · 헤더 ‘악화 · 완화 모두’ · 안내 2줄 · 최대 8개 · 진료실 요약 반영 ⑤ 검증 — 로컬 44항목 PASS · 라이브 18항목 PASS(HTTP 200·SHA256 일치·캐시 healthlog-v41) · 회귀 v40 69/72·v39 125/130·v37 69/73·v36 65/68 · 스크린샷 `downloads/health-v41-opt3-live-390.png`·`health-v41-opt3-live-360.png`·`health-v41-opt3-empty.png` · 커밋 e29ef76 · 캐시 v41 · ?v=41", source: "바디체크" },
     { date: "2026-12-26", title: "바디체크 v40 — ① 하루 카드 `약` 줄 상시 표시: 줄 순서 영양제→수면→병원→컨디션→증상→운동→식사→카페인→약→체중→혈압(11줄), 기록 없어도 `기록 없음` + 오른쪽 `+` 버튼, 기존 조건부 약 행 제거(이중 행 0), 색·라벨은 med 그대로(라벨 → 약·영양제 몰아보기) ② 약 인라인 추가: `+`/`기록 없음` → 패널(2줄: 자주 쓰는 약 빠른 칩 5개 소청룡탕·쌍화탕·약… 탭 즉시 저장 · 직접 입력 `약 이름 직접 입력 (예: 비염약)` + `추가`·Enter · 빈 입력 토스트) · 이름에 탕/환/첩/한약 → `tags:[한약]` 아니면 `[약]` · cat med·선택 날짜·현재 시각·학습·토스트 `약 ○○ 기록했어요`·달력 반영·× 삭제·칩 편집 ③ 인라인 키 `drug` 분리(영양제 `med`와 동시 열림 0, 한 번에 하나) ④ 검증 — 로컬 72항목 PASS · v39 회귀 125/130(버전 3·기대 2) · v37 회귀 69/73 · 라이브 29항목 PASS(`?v=40`·캐시 healthlog-v40·4xx/5xx 0·콘솔 에러 0·390/360 넘침 0) · 스크린샷 `downloads/health-v40-day-empty.png`·`health-v40-drug-panel.png`·`health-v40-live-saved.png` · 커밋 0ae6c74 · 캐시 v40 · ?v=40", source: "바디체크" },
     { date: "2026-12-25", title: "우리집 가계부 v3.31 — Android vs iPhone 감사 승인 6건(H1·M1·M2·M3·M4·M7): iOS 공유 링크 붙여넣기(설정 `공유 링크`+`연결`·`parseShareCfg` 재사용·iOS 안내 한 줄) · 검색 시트 동기 focus(60ms setTimeout 제거) · JSON 백업 iOS `navigator.share` 분기(AbortError 무토스트·복사 fallback·Android 다운로드 토스트) · 음성 인식 인스턴스/타깃 가드·abort 800→1800ms · iOS standalone/Safari/Android 마이크 권한 문구 · numeric 6칸 `완료` 버튼 · 캐시 v34 · ?v=34 · 커밋 cb43fe1. 로컬·라이브 331항목 PASS · v3.30 회귀 109/117(버전 표기만)·v3.29 67/73(버전 표기만) · 스크린샷 `downloads/gagebu-v331-h1-paste.png`·`downloads/gagebu-v331-m7-done.png`·`downloads/gagebu-v331-live-main.png`", source: "우리집 가계부" },
